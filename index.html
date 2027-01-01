@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sabbu's BakeHouse — Custom Made Theme Based Cakes</title>
+  <meta name="description" content="Sabbu's BakeHouse by Savitha AV. Custom made theme based cakes baked fresh with love for birthdays, anniversaries, and every celebration." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Sabbu's BakeHouse Home">
+        <img src="assets/logo.png" alt="Sabbu's BakeHouse Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Sabbu's BakeHouse</span>
+          <span class="brand-sub">Custom Theme Cakes</span>
+        </div>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#catalogue">Catalogue</a>
+        <a href="#about">About</a>
+        <a href="#order">How to Order</a>
+        <a href="#contact">Contact</a>
+        <a href="https://wa.me/919945206818?text=Hi%20Savitha!%20I%27d%20love%20to%20enquire%20about%20a%20custom%20cake%20from%20Sabbu%27s%20BakeHouse." target="_blank" rel="noopener" class="btn btn-primary btn-sm">Order on WhatsApp</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Home Baking &amp; More · By Savitha AV</span>
+          <h1>Custom made<br /><em>Theme based</em> cakes.</h1>
+          <p class="hero-lead">
+            Every celebration deserves a centerpiece crafted from scratch. Explore our collection of 80 handcrafted cakes—baked fresh in our home kitchen with love, warmth, and attention to every tiny detail.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalogue" class="btn btn-primary">Explore Cake Catalogue</a>
+            <a href="https://wa.me/919945206818?text=Hi%20Savitha!%20I%27d%20love%20to%20order%20a%20custom%20theme%20cake." target="_blank" rel="noopener" class="btn btn-outline">WhatsApp Order</a>
+          </div>
+          <a href="assets/Sabbus_BakeHouse_Catalogue.pdf" download class="pdf-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Printable Catalogue (PDF)
+          </a>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-ring">
+            <img src="assets/logo.png" alt="Sabbu's BakeHouse Emblem" class="hero-logo" />
+          </div>
+          <figure class="float-card float-left">
+            <img src="images/cake_37.jpg" alt="Featured theme cake from Sabbu's BakeHouse" />
+          </figure>
+          <figure class="float-card float-right">
+            <img src="images/cake_06.jpg" alt="Yellow rose swan theme cake" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Strip -->
+    <section class="highlights">
+      <div class="container highlights-grid">
+        <div class="highlight-item">
+          <span class="highlight-dot"></span>
+          <div>
+            <strong>Baked Fresh to Order</strong>
+            <p>Never pre-made—every sponge and frosting is prepared right before your event.</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-dot"></span>
+          <div>
+            <strong>Custom Themes</strong>
+            <p>Birthdays, anniversaries, kids' favorites, florals &amp; milestone celebrations.</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-dot"></span>
+          <div>
+            <strong>80+ Designs Crafted</strong>
+            <p>Browse real cakes made right here in Savitha AV's kitchen.</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-dot"></span>
+          <div>
+            <strong>Personal Touch</strong>
+            <p>Customize flavor, sweetness, weight, toppers &amp; color palette directly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalogue Gallery -->
+    <section class="section" id="catalogue">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Our Creations</span>
+            <h2>Cake Catalogue</h2>
+            <p class="section-desc">Click any cake to view it full-size or enquire directly on WhatsApp.</p>
+          </div>
+          <div class="gallery-controls">
+            <span class="count-pill" id="countPill">Showing 80 cakes</span>
+            <button type="button" class="btn btn-outline btn-sm" id="shuffleBtn">↻ Shuffle</button>
+          </div>
+        </div>
+
+        <div class="catalogue-grid" id="catalogueGrid" aria-live="polite"></div>
+
+        <div class="catalogue-footer">
+          <button type="button" class="btn btn-primary" id="loadMoreBtn">View More Cakes</button>
+          <a href="assets/Sabbus_BakeHouse_Catalogue.pdf" download class="btn btn-outline">Download PDF Catalogue</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-tinted" id="about">
+      <div class="container about-grid">
+        <div class="about-collage">
+          <img src="images/cake_07.jpg" alt="Three-tier celebration cake" class="about-img about-img-main" />
+          <img src="images/cake_08.jpg" alt="20th anniversary red velvet cake" class="about-img about-img-accent" />
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">The Heart Behind the Oven</span>
+          <h2>Baked by <em>Savitha AV</em></h2>
+          <p>
+            What began as a passion for baking warm, joyful treats for family quickly grew into <strong>Sabbu's BakeHouse</strong>—a home bakery dedicated to turning your ideas into delicious, custom-made theme cakes.
+          </p>
+          <p>
+            Whether it's a playful dinosaur cake for a little one, a delicate floral milestone tier, or a heartfelt anniversary surprise, every single cake is designed thoughtfully and baked fresh with care.
+          </p>
+          <div class="social-chips">
+            <a href="https://instagram.com/sabbuskitchen" target="_blank" rel="noopener" class="chip">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+              @sabbuskitchen
+            </a>
+            <a href="https://www.youtube.com/results?search_query=Sabbu%27s+Kitchen" target="_blank" rel="noopener" class="chip">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+              Sabbu's Kitchen
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Order -->
+    <section class="section" id="order">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow">Simple &amp; Personal</span>
+          <h2>How to Order</h2>
+          <p class="section-desc">Custom cakes are best booked a few days ahead so we can craft every detail fresh.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Browse &amp; Pick a Style</h3>
+            <p>Explore the 80+ creations above or bring your own theme, sketch, or inspiration photo.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Share Your Details</h3>
+            <p>Message us on WhatsApp with your event date, preferred flavor, weight, and custom message.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Freshly Baked For You</h3>
+            <p>Your cake is baked fresh and finished with care—ready to make your celebration unforgettable.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact & Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="Sabbu's BakeHouse Logo" class="footer-logo" />
+        <h3>Sabbu's BakeHouse</h3>
+        <p class="footer-tag">Custom made · Theme based cakes</p>
+        <p class="footer-sub">Baked fresh with love by <strong>Savitha AV</strong>.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <ul class="contact-list">
+          <li>
+            <a href="tel:+919945206818">
+              <span class="contact-badge">☎</span>
+              <span>99452 06818</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/919945206818?text=Hi%20Savitha!%20I%27d%20love%20to%20order%20a%20custom%20cake%20from%20Sabbu%27s%20BakeHouse." target="_blank" rel="noopener">
+              <span class="contact-badge">💬</span>
+              <span>Order on WhatsApp</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:savithaarcotv@gmail.com">
+              <span class="contact-badge">✉</span>
+              <span>savithaarcotv@gmail.com</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Follow &amp; Connect</h4>
+        <ul class="contact-list">
+          <li>
+            <a href="https://instagram.com/sabbuskitchen" target="_blank" rel="noopener">
+              <span class="contact-badge">IG</span>
+              <span>@sabbuskitchen</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/results?search_query=Sabbu%27s+Kitchen" target="_blank" rel="noopener">
+              <span class="contact-badge">YT</span>
+              <span>Sabbu's Kitchen</span>
+            </a>
+          </li>
+          <li>
+            <a href="assets/Sabbus_BakeHouse_Catalogue.pdf" download>
+              <span class="contact-badge">↓</span>
+              <span>Download PDF Catalogue</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Sabbu's BakeHouse · All rights reserved</span>
+      <span>Made with love in our home kitchen</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Cake preview" hidden>
+    <div class="lightbox-backdrop" id="lbBackdrop"></div>
+    <div class="lightbox-panel">
+      <button type="button" class="lb-close" id="lbClose" aria-label="Close preview">×</button>
+      <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous cake">‹</button>
+      <div class="lb-media">
+        <img id="lbImg" src="" alt="Cake design preview" />
+      </div>
+      <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next cake">›</button>
+      <div class="lb-bar">
+        <div class="lb-info">
+          <img src="assets/logo.png" alt="" class="lb-mini-logo" />
+          <span id="lbTitle">Sabbu's BakeHouse</span>
+        </div>
+        <a id="lbWa" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Enquire on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/919945206818?text=Hi%20Savitha!%20I%27d%20love%20to%20enquire%20about%20a%20custom%20cake." target="_blank" rel="noopener" class="wa-fab" aria-label="Order on WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.87-9.89 9.87zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+  </a>
+
+  <script src="app.js"></script>
+</body>
+</html>
