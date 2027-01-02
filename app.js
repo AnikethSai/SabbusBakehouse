@@ -1,15 +1,17 @@
-const TOTAL_CAKES = 80;
+const MAX_CAKE_NUM = 84;
+const REMOVED_CAKES = new Set([3, 13, 14, 19, 80]);
 
-const baseCakes = Array.from({ length: TOTAL_CAKES }, (_, idx) => {
-  const num = idx + 1;
-  const padded = String(num).padStart(2, '0');
-  return {
-    num,
-    padded,
-    src: `images/cake_${padded}.jpg`,
-    label: `Sabbu's BakeHouse · #${padded}`
-  };
-});
+const baseCakes = Array.from({ length: MAX_CAKE_NUM }, (_, idx) => idx + 1)
+  .filter(num => !REMOVED_CAKES.has(num))
+  .map(num => {
+    const padded = String(num).padStart(2, '0');
+    return {
+      num,
+      padded,
+      src: `images/cake_${padded}.jpg`,
+      label: `Sabbu's BakeHouse · #${padded}`
+    };
+  });
 
 function shuffleArray(arr) {
   const copy = [...arr];
@@ -75,7 +77,7 @@ function renderGallery() {
     </figure>
   `).join('');
 
-  countPill.textContent = `Showing all ${TOTAL_CAKES} cakes`;
+  countPill.textContent = `Showing all ${cakes.length} cakes`;
 
   grid.querySelectorAll('.cake-card').forEach(card => {
     const open = () => openLightbox(Number(card.dataset.index));
@@ -132,7 +134,7 @@ function closeLightbox() {
 }
 
 function stepLightbox(delta) {
-  activeIndex = (activeIndex + delta + TOTAL_CAKES) % TOTAL_CAKES;
+  activeIndex = (activeIndex + delta + cakes.length) % cakes.length;
   updateLightbox();
 }
 
