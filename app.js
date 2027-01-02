@@ -189,8 +189,6 @@ const lbHint = document.getElementById('lbHint');
 const lbWa = document.getElementById('lbWa');
 const lbClose = document.getElementById('lbClose');
 const lbBackdrop = document.getElementById('lbBackdrop');
-const lbPrev = document.getElementById('lbPrev');
-const lbNext = document.getElementById('lbNext');
 
 let stackCards = [];
 let stackRaf = null;
@@ -204,7 +202,7 @@ function updateLightboxMeta(cakeIdx) {
   activeIndex = cakeIdx;
   lbTitle.textContent = c.label;
   if (lbHint) {
-    lbHint.textContent = `Card ${cakeIdx + 1} of ${cakes.length} · Drag or flick to browse`;
+    lbHint.textContent = `${cakeIdx + 1} / ${cakes.length} · Flick to browse`;
   }
   const msg = encodeURIComponent(
     `Hi Savitha! I saw Cake #${c.padded} in the Sabbu's BakeHouse catalogue and would love to enquire about ordering something similar.`
@@ -225,7 +223,7 @@ function createCardState(cakeIdx, position, startAtTop = false) {
     </div>
   `;
   const face = el.querySelector('.stack-card-face');
-  const shade = el.querySelector('.stack-card-shade');
+  const img = el.querySelector('img');
   const p = startAtTop ? fanPlacement(0) : fanPlacement(Math.min(position, STACK_CFG.visible - 1));
   const shown = Math.min(position, STACK_CFG.visible - 1);
 
@@ -233,7 +231,7 @@ function createCardState(cakeIdx, position, startAtTop = false) {
     cakeIdx,
     el,
     face,
-    shade,
+    img,
     z: STACK_CFG.visible + 1 - position,
     grabX: 0.5,
     grabY: 0.5,
@@ -266,7 +264,8 @@ function applyCardStyles(card) {
   card.face.style.transformOrigin = `${card.grabX * 100}% ${card.grabY * 100}%`;
   card.face.style.transform =
     `perspective(800px) rotateX(${c.tiltX.val}deg) rotateY(${c.tiltY.val}deg) rotate(${c.spin.val}deg) scale(${c.lift.val})`;
-  card.shade.style.opacity = String(clamp(c.shade.val, 0, 0.7));
+  const brightness = clamp(1 - c.shade.val, 0.35, 1);
+  card.img.style.filter = `brightness(${brightness.toFixed(3)})`;
 }
 
 function settleFace(card, delay = 0) {
@@ -638,8 +637,6 @@ function closeLightbox() {
 
 lbClose.addEventListener('click', closeLightbox);
 lbBackdrop.addEventListener('click', closeLightbox);
-lbPrev.addEventListener('click', bringPrevToTop);
-lbNext.addEventListener('click', () => sendTopToBack(null));
 
 document.addEventListener('keydown', e => {
   if (lightbox.hidden) return;
