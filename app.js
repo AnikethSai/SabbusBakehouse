@@ -1,5 +1,5 @@
 const MAX_CAKE_NUM = 84;
-const REMOVED_CAKES = new Set([3, 13, 14, 19, 80]);
+const REMOVED_CAKES = new Set([3, 13, 14, 19, 29, 80]);
 
 const baseCakes = Array.from({ length: MAX_CAKE_NUM }, (_, idx) => idx + 1)
   .filter(num => !REMOVED_CAKES.has(num))
